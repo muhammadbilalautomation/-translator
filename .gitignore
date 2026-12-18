@@ -1,0 +1,8 @@
+.venv/
+.venv-clone/
+__pycache__/
+models/
+recordings/
+voice_samples/
+*.wav
+*.mp4
