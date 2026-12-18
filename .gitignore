@@ -6,3 +6,5 @@ recordings/
 voice_samples/
 *.wav
 *.mp4
+app.log
+config.json

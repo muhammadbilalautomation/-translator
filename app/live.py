@@ -28,8 +28,9 @@ def find_device(name, kind):
 
 
 class LiveTranslator:
-    def __init__(self, cfg=None):
+    def __init__(self, cfg=None, on_text=None):
         self.cfg = cfg or config.load()
+        self.on_text = on_text          # optional callback(str) for the UI
         self.running = threading.Event()
         self.blocks = queue.Queue()
         self.phrases = queue.Queue()
@@ -122,6 +123,8 @@ class LiveTranslator:
                 wav, rate = self.tts.synth(text)
                 self._play(wav, rate)
                 print(f"[{time.time()-t0:4.1f}s] {text}")
+                if self.on_text:
+                    self.on_text(f"[{time.time()-t0:4.1f}s] {text}")
             except Exception as e:  # keep the service alive on any single failure
                 print("[live] error:", e)
 

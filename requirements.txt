@@ -4,3 +4,5 @@ sounddevice
 numpy
 psutil
 soundfile
+pystray
+pillow
